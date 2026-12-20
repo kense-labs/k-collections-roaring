@@ -1,6 +1,6 @@
 namespace collections_roaring;
 import std;
-import .internal.core;
+import .internal.collections_roaring_core;
 
 struct RoaringChunk {
     dense: bool   = false,
@@ -15,12 +15,12 @@ fn roaring_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn to_mask(c: RoaringChunk&) -> u64 {
-    return if c.dense { c.bits } else { core::mask_from_array(c.arr, c.card) };
+    return if c.dense { c.bits } else { collections_roaring_core::mask_from_array(c.arr, c.card) };
 }
 
 fn load_from_mask(m: u64, out: RoaringChunk&) {
     out = RoaringChunk { .. };
-    let cnt = core::popcount64(m);
+    let cnt = collections_roaring_core::popcount64(m);
     out.card = cnt;
     if cnt <= 8 {
         out.dense = false;

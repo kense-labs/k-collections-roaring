@@ -1,4 +1,4 @@
-namespace core;
+namespace collections_roaring_core;
 import std;
 
 fn popcount64(x: u64) -> i64 {
