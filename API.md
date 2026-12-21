@@ -3,8 +3,17 @@
 建议导入名为 `collections_roaring`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-intersect_bits(input, options) -> Result
-roaring_diagnostic(error) -> Diagnostic
+to_mask(c: RoaringChunk&) -> u64
+load_from_mask(m: u64, out: RoaringChunk&)
+set_bit(c: RoaringChunk&, bit: i64) -> i64
+clear_bit(c: RoaringChunk&, bit: i64) -> i64
+contains_bit(c: RoaringChunk&, bit: i64) -> bool
+intersect_bits(a: RoaringChunk&, b: RoaringChunk&, out: RoaringChunk&) -> i64
+union_bits(a: RoaringChunk&, b: RoaringChunk&, out: RoaringChunk&) -> i64
+diff_bits(a: RoaringChunk&, b: RoaringChunk&, out: RoaringChunk&) -> i64
+xor_bits(a: RoaringChunk&, b: RoaringChunk&, out: RoaringChunk&) -> i64
+clear(c: RoaringChunk&)
+roaring_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

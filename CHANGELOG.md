@@ -2,6 +2,13 @@
 
 All notable changes to `k-collections-roaring` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `clear_bit`, `contains_bit`, `union_bits`, `diff_bits`, `xor_bits`, and `clear` operations to `collections_roaring`.
+- Optimized `popcount64` (SWAR) and `load_from_mask` (bit-scan with `ctz64`).
+- Extended E2E tests and verification model to cover the new APIs.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

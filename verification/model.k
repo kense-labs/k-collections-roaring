@@ -26,4 +26,19 @@ fn main() {
             k += 1;
         }
     }
+    var ua = collections_roaring::RoaringChunk { .. };
+    var ub = collections_roaring::RoaringChunk { .. };
+    var uo = collections_roaring::RoaringChunk { .. };
+    collections_roaring::load_from_mask(0x000F, ua);
+    collections_roaring::load_from_mask(0x003C, ub);
+    let _ = collections_roaring::union_bits(ua, ub, uo);
+    let ok_u = collections_roaring::to_mask(uo) == 0x003F && collections_roaring::contains_bit(uo, 0);
+    let _ = collections_roaring::diff_bits(ua, ub, uo);
+    let ok_d = collections_roaring::to_mask(uo) == 0x0003;
+    let _ = collections_roaring::xor_bits(ua, ub, uo);
+    let ok_x = collections_roaring::to_mask(uo) == 0x0033;
+    let _ = collections_roaring::clear_bit(uo, 0);
+    let ok_c = !collections_roaring::contains_bit(uo, 0);
+    collections_roaring::clear(uo);
+    law(k, true, ok_u && ok_d && ok_x, ok_c && uo.card == 0);
 }
