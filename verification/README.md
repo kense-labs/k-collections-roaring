@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `94bed75b8f6c00275f34e6360c7473d566388223`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `49054e6329b189a7d415a1606cfc44299afeae67`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为稀疏数组与稠密位图自适应压缩容器(域 0..63)，在 <=8 元素用有序数组、>8 自动升级位图，支持跨容器精确交集。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 8 个，为假的有 9 个。
 - 输入边界为枚举数组-数组、数组-位图与位图-位图交集及越界位插入，与 64 位掩码参考模型逐位比对。
-- 契约文件 SHA-256 为 `4d8dbe909e68e31342c56df5ba3eaef140ad2105e43134faca438a3afc713924`。
+- 契约文件 SHA-256 为 `f756b5a33592049b4f123d2a6f43c26e767ede9cf605cf92fa06bae3f3e4094c`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
