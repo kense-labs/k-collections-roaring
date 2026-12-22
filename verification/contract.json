@@ -4,5 +4,12 @@
   "mutant": [
     "let inter = ma & mb;",
     "let inter = ma | mb;"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "94bed75b8f6c00275f34e6360c7473d566388223",
+    "preservedRowsSha256": "b8606a94238bc33a330d85dd4337defbd45ac6fe926259d06a5fe2a32f2490e1"
+  }
 }
